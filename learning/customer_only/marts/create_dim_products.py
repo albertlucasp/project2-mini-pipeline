@@ -4,21 +4,23 @@ from learning.customer_only.utility import (
     total_row_count,
 )
 
-con = get_connection()
-create_schema_if_not_exists(con, schema="marts")
+def main() -> None:
+    with get_connection() as con:
+        create_schema_if_not_exists(con, schema="marts")
 
-con.execute(
-    """
-    create or replace table marts.dim_products as
-    select
-        product_id,
-        product_name,
-        product_category
-    from staging.stg_products
-    """
-)
+        con.execute(
+            """
+            create or replace table marts.dim_products as
+            select
+                product_id,
+                product_name,
+                product_category
+            from staging.stg_products
+            """
+        )
 
-row_count = total_row_count(con, "select count(*) from marts.dim_products")
-print(f"Created marts.dim_products with {row_count} rows")
+        row_count = total_row_count(con, "select count(*) from marts.dim_products")
+        print(f"Created marts.dim_products with {row_count} rows")
 
-con.close()
+if __name__ == "__main__":
+    main()
