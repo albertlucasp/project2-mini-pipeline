@@ -1,14 +1,8 @@
-from pathlib import Path
-import duckdb
-
 from learning.customer_only.raw_files import EXPECTED_RAW_FILES
-from learning.customer_only.utility import DUCKDB_PATH
-
-BASE_DIR = Path(__file__).resolve().parent
-DATA_DIR = BASE_DIR / "data"
+from learning.customer_only.utility import DATA_DIR, get_connection
 
 def ingest_raw_files() -> None:
-    con = duckdb.connect(DUCKDB_PATH)
+    con = get_connection()
 
     con.execute("create schema if not exists raw")
     con.execute("create schema if not exists audit")

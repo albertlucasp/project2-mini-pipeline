@@ -1,5 +1,6 @@
-from pathlib import Path
+import os
 import sys
+from pathlib import Path
 
 from learning.customer_only.raw_files import EXPECTED_RAW_FILES
 from learning.customer_only.utility import get_connection
@@ -7,7 +8,10 @@ from learning.customer_only.utility import get_connection
 
 BASE_DIR = Path(__file__).resolve().parent
 QUALITY_SQL_PATH = BASE_DIR / "data_quality.sql"
-RESULT_PATH = BASE_DIR / "data_quality_result.txt"
+RESULT_PATH = Path(
+    os.environ.get("MINI_PIPELINE_QUALITY_RESULT_PATH")
+    or BASE_DIR / "data_quality_result.txt"
+)
 
 
 def build_contract_queries() -> list[str]:
